@@ -1,0 +1,5 @@
+Uyiramudhu project assignment: Member_1_Frontend
+
+Extract these files into the root of the SAME GitHub repository working copy. Preserve every folder path. Do not upload this ZIP itself. Commit only these assigned files on your own branch. The complete app requires all members' files merged together.
+
+Do not upload real .env files, passwords, private keys, or service-account credentials.

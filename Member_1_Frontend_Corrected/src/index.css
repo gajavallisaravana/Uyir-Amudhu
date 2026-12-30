@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("/fonts/NotoSansTamil-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("/fonts/NotoSansTamil-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --cream: #f7f4ec;
+  --warm-cream: #fff8e8;
+  --gold: #ffc83d;
+  --light-gold: #f2c97d;
+  --navy: #17283d;
+  --title-navy: #14264a;
+  --terracotta: #b86b43;
+  --beige: #ede5d5;
+  --green: #299b65;
+  --green-soft: #e6f3eb;
+  --ink: #30343b;
+
+  --bird-left: 14.186047%;
+  --bird-top: 15.517241%;
+  --bird-width: 20.930233%;
+  --bird-height: 24.630542%;
+  --emblem-ar: 430 / 406;
+
+  --font-tamil: "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+html {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.preloader-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+/* Reusable exact UYIRAMUDHU emblem layers */
+.ua-emblem-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--emblem-ar);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ua-emblem-frame img {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ua-emblem-base {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.ua-emblem-bird {
+  position: absolute;
+  left: var(--bird-left);
+  top: var(--bird-top);
+  width: var(--bird-width);
+  height: var(--bird-height);
+  z-index: 2;
+}
+
+/* Reusable exact Tamil title styling: உயிர் அமுது */
+.ua-title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-tamil);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--title-navy);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  letter-spacing: 0.01em;
+}
+
+.ua-title-visual {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.ua-word {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.ua-word-gap {
+  display: inline-block;
+  width: 0.42em;
+  flex: 0 0 auto;
+}
+
+.ua-cluster {
+  display: inline-block;
+  font-family: var(--font-tamil);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--title-navy);
+  vertical-align: baseline;
+}
+
+.ua-lead {
+  font-size: 1.38em;
+  line-height: 0.95;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.075em var(--title-navy);
+  text-shadow: 0 0.04em 0.09em rgba(20, 38, 74, 0.28);
+  padding-left: 0.03em;
+  padding-right: 0.07em;
+}
+
+.ua-lead-u {
+  color: #ffffff;
+}
+
+.ua-lead-a {
+  color: var(--light-gold);
+}
+
+/* Phase 0 Splash Preloader keyframes */
+.ua-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cream);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.ua-preloader.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ua-pattern-mask {
+  -webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 47%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.78) 76%, rgba(0, 0, 0, 1) 100%);
+  mask-image: radial-gradient(ellipse 52% 48% at 50% 47%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.78) 76%, rgba(0, 0, 0, 1) 100%);
+}
+
+@keyframes uaEmblemFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes uaBirdOffsetFlight {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.84) rotate(-14deg);
+  }
+  12% { opacity: 1; }
+  38% { transform: scale(1.06) rotate(8deg); }
+  68% { transform: scale(1.02) rotate(-5deg); }
+  88% { transform: scale(1.01) rotate(2deg); }
+  100% {
+    offset-distance: 100%;
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes uaClusterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ua-animate-base {
+  opacity: 0;
+  animation: uaEmblemFadeIn 1000ms cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards;
+}
+
+.ua-animate-bird-offset {
+  left: 0 !important;
+  top: 0 !important;
+  offset-rotate: 0deg;
+  offset-anchor: center;
+  animation: uaBirdOffsetFlight 1800ms cubic-bezier(0.26, 0.08, 0.22, 1) 800ms forwards;
+}
+
+.ua-bird-landed {
+  offset-path: none !important;
+  offset-distance: 0% !important;
+  transform: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+.ua-animate-cluster {
+  opacity: 0;
+  animation: uaClusterReveal 420ms cubic-bezier(0.2, 0.85, 0.28, 1) forwards;
+}
+
+/* Soft calm background atmosphere */
+.ua-bg-wash {
+  background:
+    radial-gradient(ellipse 68% 58% at 14% 16%, rgba(255, 200, 61, 0.16) 0%, rgba(255, 200, 61, 0) 70%),
+    radial-gradient(ellipse 62% 54% at 88% 20%, rgba(41, 155, 101, 0.11) 0%, rgba(41, 155, 101, 0) 68%),
+    radial-gradient(ellipse 75% 48% at 50% 94%, rgba(41, 155, 101, 0.10) 0%, rgba(255, 200, 61, 0.08) 45%, rgba(247, 244, 236, 0) 78%),
+    var(--cream);
+}
+
+/* Leaflet container z-index discipline inside modals/sticky header */
+.leaflet-container {
+  z-index: 10;
+  font-family: var(--font-sans);
+  border-radius: 0.75rem;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* Tabular numbers everywhere */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ua-animate-base,
+  .ua-animate-bird-offset,
+  .ua-animate-cluster {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
